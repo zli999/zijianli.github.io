@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zijian Li (李子健) — AI Researcher</title>
+  <meta name="description" content="Zijian Li — AI Researcher specializing in Full-Duplex Omni Interaction Models, Personal Agents, Agentic Training (SFT/RL), and Deep Research." />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --badge-top-bg: #eef2ff;
+      --badge-top-text: #3730a3;
+      --badge-pre-bg: #f1f5f9;
+      --badge-pre-text: #475569;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --card: #111827;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.12);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --badge-top-bg: rgba(99, 102, 241, 0.18);
+      --badge-top-text: #a5b4fc;
+      --badge-pre-bg: #1e293b;
+      --badge-pre-text: #cbd5e1;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-right a {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-right a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .theme-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      margin-left: 6px;
+    }
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 36px;
+      align-items: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-avatar-wrap {
+        order: -1;
+      }
+    }
+    .hero-name {
+      margin: 0 0 6px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .hero-name span {
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+    .hero-role {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 14px;
+    }
+    .hero-bio {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+    .hero-bio strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .social-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .social-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .social-btn.primary:hover {
+      opacity: 0.92;
+      color: #fff;
+    }
+    .hero-avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-avatar-wrap .social-row {
+      justify-content: center;
+      width: 100%;
+    }
+    .hero-avatar {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Section */
+    section {
+      padding-top: 42px;
+      scroll-margin-top: 64px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* News */
+    .news-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .news-list li {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+    .news-list li:last-child {
+      border-bottom: none;
+    }
+    .news-date {
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+    }
+
+    /* Experience */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .exp-card {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+    .exp-logo {
+      width: 160px;
+      height: 84px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      overflow: hidden;
+    }
+    .exp-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .exp-logo.text-logo {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .exp-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .exp-time {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .exp-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .exp-bullets {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .exp-bullets li {
+      margin-bottom: 4px;
+    }
+
+    /* Publications Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: border-color 0.15s ease;
+    }
+    .pub-card:hover {
+      border-color: var(--primary);
+    }
+    .pub-card.hidden {
+      display: none;
+    }
+    .pub-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .venue-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--badge-top-bg);
+      color: var(--badge-top-text);
+    }
+    .venue-badge.preprint {
+      background: var(--badge-pre-bg);
+      color: var(--badge-pre-text);
+    }
+    .pub-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 5px;
+      line-height: 1.4;
+    }
+    .pub-authors {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+    .pub-authors strong {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent);
+      text-underline-offset: 2px;
+    }
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pub-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+    .pub-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Education & Honors */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+    .edu-item {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-school {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .edu-meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">Zijian Li</a>
+      <div class="nav-right">
+        <a href="#news">News</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <button class="theme-btn" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div>
+        <h1 class="hero-name">Zijian Li <span>李子健</span></h1>
+        <p class="hero-role">AI Researcher · Full-Duplex Omni Interaction, Personal Agents &amp; Agentic RL</p>
+        <p class="hero-bio">
+          I am an AI Researcher at <strong>Today AI (Shanghai)</strong>, building end-to-end <strong>Full-Duplex Omni Interaction Models</strong> and <strong>Personal Agents</strong>. I received my Ph.D. in Electronic and Computer Engineering from <strong>HKUST</strong> (advised by Prof. <a href="https://eejzhang.people.ust.hk/" target="_blank">Jun Zhang</a>).
+        </p>
+        <p class="hero-bio">
+          Previously, I worked on production post-training and agentic systems at <strong>Tencent (Project Up / 青云计划)</strong>, <strong>Tongyi Lab (Alibaba)</strong>, and <strong>Microsoft Research Asia</strong>. My work spans the full model lifecycle — from <strong>Evaluation &amp; Data Synthesis</strong> to <strong>Mid-Training &amp; Agentic/Preference RL</strong> — with releases including <strong><a href="https://handsfree.today.ai" target="_blank">handsfree.today.ai</a></strong>, <strong>HY3 online model for Yuanbao</strong>, and <strong><a href="https://github.com/Alibaba-NLP/DeepResearch" target="_blank">Tongyi-DeepResearch</a> (19.6k+ GitHub stars)</strong>, and publications at ICLR, ICML, CVPR, NAACL, AACL, IEEE TMC, and ACM Computing Surveys.
+        </p>
+
+        <div class="tag-row" style="margin-bottom:0;">
+          <span class="tag">Full-Duplex Omni</span>
+          <span class="tag">Personal &amp; Proactive Agents</span>
+          <span class="tag">Agentic RL &amp; User Preference RL</span>
+        </div>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <img src="images/profile.png" alt="Zijian Li" class="hero-avatar" />
+        <div class="social-row">
+          <a class="social-btn primary" href="mailto:zijian.li@connect.ust.hk">✉ Email</a>
+          <a class="social-btn" href="https://scholar.google.com/citations?user=ocn7vOMAAAAJ&hl=en" target="_blank">🎓 Scholar</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- News -->
+    <section id="news">
+      <h2 class="section-title">News</h2>
+      <div class="news-box">
+        <ul class="news-list">
+          <li>
+            <span class="news-date">2026 / 12</span>
+            <span>🚀 Excited to release <strong><a href="https://handsfree.today.ai" target="_blank">handsfree.today.ai</a></strong> — our full-duplex real-time omni interaction model and personal assistant!</span>
+          </li>
+          <li>
+            <span class="news-date">2026 / 12</span>
+            <span>🎉 Four papers (<em>Teach to Learn</em>, <em>EvoRubric</em>, <em>CoMateEval</em>, and <em>Prefix-Conditioned Gradient Routing</em>) are accepted by <strong>ICLR 2027</strong>!</span>
+          </li>
+          <li>
+            <span class="news-date">2026 / 07</span>
+            <span>Graduated with my Ph.D. from HKUST and joined <strong>Today AI (Shanghai)</strong> as an AI Researcher focusing on Full-Duplex Omni Interaction Models and Personal Agents!</span>
+          </li>
+          <li>
+            <span class="news-date">2026 / 04</span>
+            <span>One paper (<em>Tool-Use Memory Agent</em>) accepted by <strong>ICML 2026</strong>, and one paper accepted by <strong>ACL 2026 Main</strong>!</span>
+          </li>
+          <li>
+            <span class="news-date">2026 / 02</span>
+            <span><em>RemedyGS</em> accepted by <strong>CVPR 2026</strong>!</span>
+          </li>
+          <li>
+            <span class="news-date">2026 / 01</span>
+            <span>Joined <strong>Tencent (Project Up / 青云计划)</strong>. Three papers (<em>WebWeaver</em>, <em>PixelCraft</em>, <em>Token-Level Data Selection</em>) accepted by <strong>ICLR 2026</strong>!</span>
+          </li>
+          <li>
+            <span class="news-date">2025 / 10</span>
+            <span><em>Chain of Functions</em> accepted by <strong>AACL 2025 Main</strong>!</span>
+          </li>
+          <li>
+            <span class="news-date">2025 / 09</span>
+            <span>Glad to release <strong>Tongyi-DeepResearch (30B)</strong> [<a href="https://tongyi-agent.github.io" target="_blank">blog</a>] [<a href="https://github.com/Alibaba-NLP/DeepResearch" target="_blank">GitHub 19.6k+ ★</a>] [<a href="https://huggingface.co/Alibaba-NLP/Tongyi-DeepResearch-30B-A3B" target="_blank">model</a>], <strong>WebWeaver</strong> [<a href="https://arxiv.org/abs/2509.13312" target="_blank">paper</a>], and <strong>PixelCraft</strong> [<a href="https://github.com/microsoft/PixelCraft" target="_blank">GitHub</a>].</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Industry &amp; Research Experience</h2>
+      <div class="exp-list">
+
+        <div class="exp-card">
+          <div class="exp-logo" style="gap: 9px;">
+            <img src="images/today_logo.png" alt="Today AI" style="width: 34px; height: 34px; flex-shrink: 0;" />
+            <span style="font-size: 18px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; white-space: nowrap;">Today AI</span>
+          </div>
+          <div>
+            <div class="exp-head">
+              <h3 class="exp-title">Researcher · Today AI (Shanghai)</h3>
+              <span class="exp-time">Jul 2026 – Present</span>
+            </div>
+            <div class="exp-sub"><strong>Focus:</strong> Full-Duplex Omni Interaction, Personal Agents</div>
+            <div class="exp-sub" style="margin-bottom:0;"><strong>Projects:</strong> <a href="https://handsfree.today.ai" target="_blank">handsfree.today.ai</a>, Omni-Life Benchmark</div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-logo"><img src="images/tencent.png" alt="Tencent" /></div>
+          <div>
+            <div class="exp-head">
+              <h3 class="exp-title">Researcher, Project Up (青云计划) · Tencent (Shenzhen)</h3>
+              <span class="exp-time">Jan 2026 – Jul 2026</span>
+            </div>
+            <div class="exp-sub"><strong>Focus:</strong> Agentic RL, User Preference RL, Deep Research</div>
+            <div class="exp-sub" style="margin-bottom:0;"><strong>Projects:</strong> Agentic RL, UXBench</div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-logo"><img src="images/logo_new.png" alt="Tongyi Lab" /></div>
+          <div>
+            <div class="exp-head">
+              <h3 class="exp-title">Research Intern · Tongyi Lab, Alibaba Inc. (Hangzhou)</h3>
+              <span class="exp-time">Jul 2025 – Jan 2026</span>
+            </div>
+            <div class="exp-sub"><strong>Advisors:</strong> <a href="https://scholar.google.com/citations?user=sxXZWQQAAAAJ&hl=en" target="_blank">Yong Jiang</a>, Shen Huang · <strong>Focus:</strong> Deep Research, Agentic Training</div>
+            <div class="exp-sub" style="margin-bottom:0;"><strong>Projects:</strong> <a href="https://github.com/Alibaba-NLP/DeepResearch" target="_blank">Tongyi-DeepResearch (19.6k+ ★)</a>, WebWeaver</div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-logo"><img src="images/ms_logo.png" alt="Microsoft Research Asia" /></div>
+          <div>
+            <div class="exp-head">
+              <h3 class="exp-title">Research Intern · Microsoft Research Asia (Beijing)</h3>
+              <span class="exp-time">Jan 2024 – Jul 2025</span>
+            </div>
+            <div class="exp-sub"><strong>Advisors:</strong> <a href="https://scholar.google.com/citations?user=h1IrWikAAAAJ&hl=zh-CN&oi=ao" target="_blank">Rui Wang</a>, <a href="https://scholar.google.com/citations?user=pZBEnY8AAAAJ&hl=en" target="_blank">Jiang Bian</a> · <strong>Focus:</strong> Multimodal Reasoning, Tool-Use Agents, RAG</div>
+            <div class="exp-sub" style="margin-bottom:0;"><strong>Projects:</strong> PixelCraft, Chain of Functions, GNN-RAG, Tool-Use Memory Agent</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications">
+      <h2 class="section-title">Selected Publications</h2>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="omni">Omni-Modal &amp; Multimodal</button>
+        <button class="filter-btn" data-filter="agent">Agentic Systems, Deep Research &amp; RL</button>
+        <button class="filter-btn" data-filter="fl">Federated &amp; Trustworthy ML</button>
+      </div>
+
+      <div class="pub-list">
+
+        <!-- Omni -->
+        <article class="pub-card" data-cat="omni">
+          <div class="pub-top">
+            <span class="venue-badge preprint">Preprint 2026</span>
+          </div>
+          <h3 class="pub-title">Omni-Life: Benchmarking Omnimodal Real-Time AI Assistants in People's Daily Lives</h3>
+          <p class="pub-authors">M. Hong, Z. Shang, D. Liang, <strong>Z. Li</strong>, L. Zhu, H. Shan, R. Zhou, M. Peng, Z. Kou, J. Wang, D. Jiang, C. Zhang</p>
+        </article>
+
+        <article class="pub-card" data-cat="omni">
+          <div class="pub-top">
+            <span class="venue-badge">ICLR 2026</span>
+          </div>
+          <h3 class="pub-title">PixelCraft: A Multi-Agent System for High-Fidelity Visual Reasoning on Structured Images</h3>
+          <p class="pub-authors">Shuoshuo Zhang*, <strong>Zijian Li*</strong>, Rui Wang, Yizhen Zhang, Y. Zhang, Jingjing Fu, Lei Song, Jiang Bian, Jun Zhang, Yujiu Yang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2509.25185" target="_blank">Paper</a>
+            <a class="pub-link" href="https://github.com/microsoft/PixelCraft" target="_blank">Code</a>
+          </div>
+        </article>
+
+        <article class="pub-card" data-cat="omni">
+          <div class="pub-top">
+            <span class="venue-badge">AACL 2025 Main</span>
+          </div>
+          <h3 class="pub-title">Chain of Functions: A Programmatic Pipeline for Fine-Grained Chart Reasoning Data</h3>
+          <p class="pub-authors"><strong>Zijian Li</strong>, Jingjing Fu, Lei Song, Jiang Bian, Jun Zhang, Rui Wang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2503.16260" target="_blank">Paper</a>
+            <a class="pub-link" href="https://github.com/microsoft/Chain-of-Functions" target="_blank">Code</a>
+          </div>
+        </article>
+
+        <!-- Agentic -->
+        <article class="pub-card" data-cat="agent">
+          <div class="pub-top">
+            <span class="venue-badge">ICLR 2027</span>
+          </div>
+          <h3 class="pub-title">Teach to Learn: Hint Annealing for Self-improving LLM Reasoning</h3>
+          <p class="pub-authors">Zile Wang, <strong>Zijian Li*</strong>, Haodong Wang, Jian Liu, Qianli Liu, Lucas Muli, Blaze Chen, Song Guo</p>
+        </article>
+
+        <article class="pub-card" data-cat="agent">
+          <div class="pub-top">
+            <span class="venue-badge">ICLR 2027</span>
+          </div>
+          <h3 class="pub-title">EvoRubric: Self-Evolving Rubric-Driven RL for Open-Ended Generation</h3>
+          <p class="pub-authors">Xin Guan, Xiaomeng Hu, Shen Huang, Zhenyi Wang, Bo Zhang, <strong>Zijian Li</strong>, Pengjun Xie, Bo Liu, Jiuxin Cao</p>
+        </article>
+
+        <article class="pub-card" data-cat="agent">
+          <div class="pub-top">
+            <span class="venue-badge">ICLR 2027</span>
+          </div>
+          <h3 class="pub-title">CoMateEval: Benchmarking LLMs Across Team Roles in Dynamic Multi-Party Collaboration</h3>
+          <p class="pub-authors">Xianjie Wu, Zhanghao Hu, Tianle Gu, Wuzhenghong Wen, Xiaohang Xu, Yuhui Wang, Yujia Chen, Naifu Liang, Zeyang Lei, Jie Zhang, Zhenhe Wu, Xianfu Cheng, Peiyang Liu, Zekai Lin, Long Xiang, Mengze Hong, <strong>Zijian Li</strong>, Hongyu Shan, Qiongyi Zhou, Lin Gui, et al.</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://openreview.net/forum?id=QcCZA9gmq6" target="_blank">OpenReview</a>
+          </div>
+        </article>
+
+        <article class="pub-card" data-cat="agent">
+          <div class="pub-top">
+            <span class="venue-badge">ICLR 2027</span>
+          </div>
+          <h3 class="pub-title">Not All Tokens Should Update the Same Parameters: Prefix-Conditioned Gradient Routing for On-Policy Distillation</h3>
+          <p class="pub-authors">Zekai Lin, Long Xiang, Di Liang, Peiyang Liu, Xianjie Wu, Zhanghao Hu, Hongyu Shan, Qiongyi Zhou, Mengze Hong, Weibo Xu, <strong>Zijian Li</strong>, Minlong Peng</p>
+        </article>
+
+        <article class="pub-card" data-cat="agent">
+          <div class="pub-top">
+            <span class="venue-badge">ICLR 2026</span>
+          </div>
+          <h3 class="pub-title">WebWeaver: Structuring Web-Scale Evidence with Dynamic Outlines for Open-Ended Deep Research</h3>
+          <p class="pub-authors"><strong>Zijian Li</strong>, Xin Guan, Bo Zhang, Shen Huang, Houquan Zhou, Shaopeng Lai, Ming Yan, Yong Jiang, Pengjun Xie, Fei Huang, Jun Zhang, Jingren Zhou</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2509.13312" target="_blank">Paper</a>
+            <a class="pub-link" href="https://github.com/Alibaba-NLP/DeepResearch" target="_blank">Code (19.6k+ ★)</a>
+          </div>
+        </article>
+
+        <article class="pub-card" data-cat="agent">
+          <div class="pub-top">
+            <span class="venue-badge">ICML 2026</span>
+          </div>
+          <h3 class="pub-title">Experience-Evolving Multi-Turn Tool-Use Agent with Hybrid Episodic-Procedural Memory</h3>
+          <p class="pub-authors">Sijia Li, Yuchen Huang, Zifan Liu, <strong>Zijian Li</strong>, Jingjing Fu, Lei Song, Jiang Bian, Jun Zhang, Rui Wang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2512.07287" target="_blank">Paper</a>
+          </div>
+        </article>
+
+        <article class="pub-card" data-cat="agent">
+          <div class="pub-top">
+            <span class="venue-badge preprint">Preprint 2026</span>
+          </div>
+          <h3 class="pub-title">UXBench: Benchmarking User Experience in AI Assistants</h3>
+          <p class="pub-authors">M. Hong, X. Zeng, Z. Lei, S. Wang, C. Zhang, D. Jiang, ..., <strong>Z. Li</strong>, et al.</p>
+        </article>
+
+        <article class="pub-card" data-cat="agent">
+          <div class="pub-top">
+            <span class="venue-badge">NAACL 2025 Main</span>
+          </div>
+          <h3 class="pub-title">Graph Neural Network Enhanced Retrieval for Question Answering of LLMs</h3>
+          <p class="pub-authors"><strong>Zijian Li</strong>, Qingyan Guo, Jiawei Shao, Lei Song, Jiang Bian, Jun Zhang, Rui Wang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2406.06572" target="_blank">Paper</a>
+            <a class="pub-link" href="https://github.com/zli999/GNN_Ret" target="_blank">Code</a>
+          </div>
+        </article>
+
+        <!-- Federated & Trustworthy -->
+        <article class="pub-card" data-cat="fl">
+          <div class="pub-top">
+            <span class="venue-badge">ACM Computing Surveys</span>
+          </div>
+          <h3 class="pub-title">A Survey of What to Share in Federated Learning: Perspectives on Model Utility, Privacy Leakage, and Communication Efficiency</h3>
+          <p class="pub-authors">Jiawei Shao*, <strong>Zijian Li*</strong>, Wenqiang Sun*, Tailin Zhou, Yuchang Sun, Lumin Liu, Zehong Lin, Yuyi Mao, Jun Zhang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2307.10655" target="_blank">Paper</a>
+          </div>
+        </article>
+
+        <article class="pub-card" data-cat="fl">
+          <div class="pub-top">
+            <span class="venue-badge">ICLR 2026</span>
+          </div>
+          <h3 class="pub-title">Token-Level Data Selection for Safe LLM Fine-Tuning</h3>
+          <p class="pub-authors">Yanping Li, Zhening Liu, <strong>Zijian Li</strong>, Zehong Lin, Jun Zhang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://openreview.net/forum?id=k7ytptAaDN" target="_blank">Paper</a>
+          </div>
+        </article>
+
+        <article class="pub-card" data-cat="fl">
+          <div class="pub-top">
+            <span class="venue-badge">CVPR 2026</span>
+          </div>
+          <h3 class="pub-title">RemedyGS: Defend 3D Gaussian Splatting against Computation Cost Attacks</h3>
+          <p class="pub-authors">Yanping Li, Zhening Liu, <strong>Zijian Li</strong>, Zehong Lin, Jun Zhang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://www.arxiv.org/abs/2511.22147" target="_blank">Paper</a>
+          </div>
+        </article>
+
+        <article class="pub-card" data-cat="fl">
+          <div class="pub-top">
+            <span class="venue-badge">IEEE TMC (CCF A)</span>
+          </div>
+          <h3 class="pub-title">FedCiR: Client-Invariant Representation Learning for Federated Non-IID Features</h3>
+          <p class="pub-authors"><strong>Zijian Li</strong>, Zehong Lin, Jiawei Shao, Yuyi Mao, Jun Zhang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/10472115" target="_blank">Paper</a>
+          </div>
+        </article>
+
+        <article class="pub-card" data-cat="fl">
+          <div class="pub-top">
+            <span class="venue-badge">IEEE TMC (CCF A)</span>
+          </div>
+          <h3 class="pub-title">Feature Matching Data Synthesis for Non-IID Federated Learning</h3>
+          <p class="pub-authors"><strong>Zijian Li</strong>, Yuchang Sun, Jiawei Shao, Yuyi Mao, Jessie Hui Wang, Jun Zhang</p>
+          <div class="pub-links">
+            <a class="pub-link" href="https://ieeexplore.ieee.org/document/10433716" target="_blank">Paper</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Zijian Li · Built with clean HTML &amp; CSS
+    </footer>
+
+  </main>
+
+  <script>
+    // Publication category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const pubCards = document.querySelectorAll('.pub-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        pubCards.forEach(card => {
+          if (filter === 'all' || card.dataset.cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Dark mode toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '🌙' : '☀️';
+    });
+  </script>
+</body>
+</html>
